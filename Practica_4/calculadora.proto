@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+service Calculadora {
+  rpc Suma (Operacion) returns (Resultado);
+  rpc Resta (Operacion) returns (Resultado);
+  rpc Multiplica (Operacion) returns (Resultado);
+  rpc Divide (Operacion) returns (Resultado);
+
+  rpc Sqrt (Numero) returns (Resultado);
+  rpc Pow (Potencia) returns (Resultado);
+  rpc Factorial (Numero) returns (Resultado);
+
+  rpc Media (ListaNumeros) returns (Resultado);
+  rpc Maximo (ListaNumeros) returns (Resultado);
+  rpc Minimo (ListaNumeros) returns (Resultado);
+}
+
+message Operacion {
+  float a = 1;
+  float b = 2;
+}
+
+message Numero {
+  float valor = 1;
+}
+
+message Potencia {
+  float base = 1;
+  int32 exponente = 2;
+}
+
+message ListaNumeros {
+  repeated float numeros = 1;
+}
+
+message Resultado {
+  float resultado = 1;
+}
